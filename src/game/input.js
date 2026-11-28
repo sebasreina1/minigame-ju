@@ -29,6 +29,9 @@ const Input = (() => {
 
   window.addEventListener('blur', () => { held.clear(); attackPointer = null; });
   document.addEventListener('focusin', () => { held.clear(); attackPointer = null; });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { held.clear(); attackPointer = null; }
+  });
 
   document.querySelectorAll('[data-key]').forEach(button => {
     button.addEventListener('pointerdown', event => {
