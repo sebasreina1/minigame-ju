@@ -167,7 +167,7 @@ const CONFIG = {
     start: {
       title:    '✦ HERO’S QUEST ✦',
       subtitle: 'WASD / arrows to move · Aim and hold pointer to attack',
-      hint:     'Solve three riddles · Defeat the guardian · Open the final chest',
+      hint:     'Find three keys · Defeat the guardian · Rescue the prince',
       button:   'START',
     },
     intro: {
@@ -180,11 +180,11 @@ Three keys guard your path.
 Solve the chest riddles in order, then defeat the guardian.
 Wrong answers are safe. Keep trying to reveal hints.
 
-Open the golden chest to the north to finish your quest.`,
+Free the prince from the northern jail with your three keys.`,
     },
     bossLocked: {
       title: 'Locked!',
-      text:  'The chest glows... but something blocks it.\nSolve all three chest riddles first!',
+      text:  'The guardian is sleeping. Find three keys by solving the chest riddles first!',
     },
     finalLocked: {
       title: 'Locked!',
