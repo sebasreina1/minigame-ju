@@ -107,14 +107,15 @@ for (let step = 0; step < 6; step++) {
 }
 assert.equal(run('Entities.boss.x === Entities.player.x && Entities.boss.y === Entities.player.y'), true, 'floating guardian reaches the player');
 assert.equal(run("Entities.chests.find(c => c.type === 'boss').locked"), false);
+approachChest('final');
+assert.equal(run("Entities.chests.find(c => c.type === 'final').opened"), false, 'keys alone cannot bypass the guardian');
+assert.match(nodes.get('dialog-text').textContent, /three keys/);
+run('Dialog.close()');
 run('state.bossDefeated = true');
 approachChest('final');
-assert.equal(run('Entities.player.hasCrown'), false, 'the final riddle must be solved before awarding the crown');
-submit('a hat');
-assert.equal(run("Entities.chests.find(chest => chest.type === 'final').opened"), false, 'wrong final answer keeps the chest closed');
-submit('the crown');
-assert.equal(run("Entities.chests.find(chest => chest.type === 'final').opened"), true, 'solving the final riddle unlocks the ending');
-assert.equal(run('Entities.player.hasCrown'), true, 'the final chest awards the crown');
+assert.equal(run("Entities.chests.find(chest => chest.type === 'final').opened"), true, 'three keys and guardian victory free the prince');
+assert.equal(run('state.running'), false, 'rescue stops gameplay and shows the ending');
+assert.equal(run('Entities.player.hasCrown'), false, 'the rescue does not award an unrelated crown');
 windowEvents.keydown(key('ArrowLeft'));
 assert.equal(run('Input.isMoveLeft()'), true);
 windowEvents.blur();

@@ -49,11 +49,6 @@ const CONFIG = {
     { question: 'My cities have no buildings and my rivers never flow. What am I?', answers: ['map', 'a map'], hints: ['It represents real places.', 'You might unfold it to find your way.'] },
   ],
 
-  FINAL_RIDDLE: {
-    question: 'I rest above a royal brow, but I am neither hair nor a hat. What am I?',
-    answers: ['crown', 'a crown', 'the crown'],
-    hints: ['A symbol of royalty.', 'The princess is searching for this golden headpiece.'],
-  },
 
   /* ─────────────────────────────────────────────
      CHESTS
@@ -193,15 +188,11 @@ Open the golden chest to the north to finish your quest.`,
     },
     finalLocked: {
       title: 'Locked!',
-      text:  'Solve all three chest riddles and defeat the guardian first!',
+      text:  'You need three keys to free the prince. Solve the chest riddles and defeat the guardian!',
     },
     bossDefeated: {
       title: 'Boss Defeated! 🏆',
-      text:
-`The Guardian has fallen!
-
-A golden chest appeared to the north...
-Your final answer awaits!`,
+      text: 'The guardian has fallen! Take your three keys to the northern jail.',
     },
     playerDied: {
       title: 'You Died!',
@@ -210,11 +201,9 @@ Your final answer awaits!`,
 But a fairy revived you!`,
     },
     end: {
-      title: 'CROWN RECOVERED!',
+      title: 'PRINCE RESCUED!',
       message:
-`Three riddles solved. The guardian defeated.
-You unlocked the final chest and recovered your crown.
-Your kingdom welcomes you home.`,
+'Three keys found. The guardian defeated.\nYou freed the prince! Thanks for playing.',
     },
   },
 };

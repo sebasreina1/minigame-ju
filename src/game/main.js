@@ -121,14 +121,11 @@ function checkChestInteraction() {
       if (!state.bossDefeated || state.lettersFound < CONFIG.RIDDLES.length) {
         Dialog.show(CONFIG.SCREENS.finalLocked.title, CONFIG.SCREENS.finalLocked.text);
       } else {
-        Dialog.askRiddle(CONFIG.FINAL_RIDDLE, () => {
-          ch.locked = false;
-          ch.opened = true;
-          Entities.player.hasCrown = true;
-          Renderer.drawFrame(Entities);
-          state.running = false;
-          Screens.showEndScreen();
-        });
+        ch.locked = false;
+        ch.opened = true;
+        Renderer.drawFrame(Entities);
+        state.running = false;
+        Screens.showEndScreen();
       }
       return;
     }
@@ -237,9 +234,9 @@ function respawnPlayer() {
 
 function updateQuest() {
   document.getElementById('quest-progress').textContent = state.bossDefeated && state.lettersFound === CONFIG.RIDDLES.length
-    ? 'Solve the final riddle in the northern chest ↑'
+    ? 'Free the prince in the northern jail ↑'
     : state.lettersFound === CONFIG.RIDDLES.length
-      ? 'All riddles solved · Defeat the guardian!'
+      ? 'Three keys found · Defeat the guardian!'
       : `Keys ${state.lettersFound} / ${CONFIG.RIDDLES.length} · Explore the garden`;
 }
 // Boot
