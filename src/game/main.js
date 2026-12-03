@@ -108,7 +108,7 @@ function checkChestInteraction() {
         } else {
           Dialog.show(
             'Not yet!',
-            'This chest wants to wait its turn...\nFind the earlier letters first.'
+            'This chest wants to wait its turn...\nFind the earlier keys first.'
           );
         }
       return;
@@ -240,7 +240,7 @@ function updateQuest() {
     ? 'Solve the final riddle in the northern chest ↑'
     : state.lettersFound === CONFIG.RIDDLES.length
       ? 'All riddles solved · Defeat the guardian!'
-      : `Riddles ${state.lettersFound} / ${CONFIG.RIDDLES.length} · Explore the garden`;
+      : `Keys ${state.lettersFound} / ${CONFIG.RIDDLES.length} · Explore the garden`;
 }
 // Boot
 Screens.initStartScreen(initGame);

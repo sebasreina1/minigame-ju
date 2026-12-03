@@ -89,15 +89,15 @@ run('Dialog.close()');
 run("openLetterChest(Entities.chests.find(c => c.type === 'letter'))");
 assert.equal(run('Dialog.isOpen()'), false, 'opened chest stays opened');
 // Complete the other chests through the actual dialog submit handler.
-for (const [index, answer] of [[1, 'towel'], [2, 'a map'], [3, 'sponge']]) {
+for (const [index, answer] of [[1, 'towel'], [2, 'a map']]) {
   approachChest('letter', index);
   assert.equal(nodes.get('riddle-feedback').textContent, '', 'hints reset for each chest');
   assert.equal(nodes.get('riddle-form').classList.contains('hidden'), false);
   submit(answer);
   run('Dialog.close()');
 }
-assert.equal(run('state.lettersFound'), 4);
-assert.equal(run('Entities.boss.alive'), true, 'four solved riddles awaken the guardian');
+assert.equal(run('state.lettersFound'), 3);
+assert.equal(run('Entities.boss.alive'), true, 'three solved riddles awaken the guardian');
 assert.equal(run('Entities.player.hp'), run('Entities.player.maxHP'), 'combat starts with restored health');
 run('Entities.boss.x = 4; Entities.boss.y = 1; Entities.player.x = 6; Entities.player.y = 1; moveBossTowardPlayer()');
 assert.equal(run('Entities.boss.x'), 5, 'floating guardian crosses trees');
@@ -128,4 +128,4 @@ assert.equal(run('Input.isAttack()'), false, 'backgrounding must release firing 
 sandbox.document.hidden = false;
 documentEvents.visibilitychange?.();
 assert.equal(run('Input.isAttack()'), false, 'returning to the game must not resume stale attacks');
-console.log('PASS: answer gating, retries, normalization, duplicate submits, all four chests, boss unlock, and keyboard isolation.');
+console.log('PASS: answer gating, retries, normalization, duplicate submits, all three chests, boss unlock, and keyboard isolation.');

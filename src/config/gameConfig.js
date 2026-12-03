@@ -47,7 +47,6 @@ const CONFIG = {
     { question: 'My keys make music, but none can unlock a door. What am I?', answers: ['piano', 'a piano'], hints: ['Think of a musical instrument.', 'Look for black and white keys.'] },
     { question: 'As I dry you, I become wetter. What am I?', answers: ['towel', 'a towel'], hints: ['You use it after washing.', 'It absorbs the water from your skin.'] },
     { question: 'My cities have no buildings and my rivers never flow. What am I?', answers: ['map', 'a map'], hints: ['It represents real places.', 'You might unfold it to find your way.'] },
-    { question: 'Water stays inside me, even though I am covered in holes. What am I?', answers: ['sponge', 'a sponge'], hints: ['Think of a cleaning tool.', 'Its tiny holes soak up liquid.'] },
   ],
 
   FINAL_RIDDLE: {
@@ -68,7 +67,6 @@ const CONFIG = {
   { x: 4,  y: 11, type: "letter", letterIdx: 0, order: 1 },
   { x: 14, y: 7,  type: "letter", letterIdx: 1, order: 2 },
   { x: 16, y: 10, type: "letter", letterIdx: 2, order: 3 },
-  { x: 17,  y: 2,  type: "letter", letterIdx: 3, order: 4 },
 
   { x: 10, y: 5,  type: "boss"  },
   { x: 10, y: 2,  type: "final" },
@@ -174,7 +172,7 @@ const CONFIG = {
     start: {
       title:    '✦ HERO’S QUEST ✦',
       subtitle: 'WASD / arrows to move · Aim and hold pointer to attack',
-      hint:     'Solve four riddles · Defeat the guardian · Open the final chest',
+      hint:     'Solve three riddles · Defeat the guardian · Open the final chest',
       button:   'START',
     },
     intro: {
@@ -183,7 +181,7 @@ const CONFIG = {
 `Arrow keys / WASD → Move
 Hold pointer / Space / Z → Attack
 
-Four riddles guard your path.
+Three keys guard your path.
 Solve the chest riddles in order, then defeat the guardian.
 Wrong answers are safe. Keep trying to reveal hints.
 
@@ -191,11 +189,11 @@ Open the golden chest to the north to finish your quest.`,
     },
     bossLocked: {
       title: 'Locked!',
-      text:  'The chest glows... but something blocks it.\nSolve all four chest riddles first!',
+      text:  'The chest glows... but something blocks it.\nSolve all three chest riddles first!',
     },
     finalLocked: {
       title: 'Locked!',
-      text:  'Solve all four chest riddles and defeat the guardian first!',
+      text:  'Solve all three chest riddles and defeat the guardian first!',
     },
     bossDefeated: {
       title: 'Boss Defeated! 🏆',
@@ -214,7 +212,7 @@ But a fairy revived you!`,
     end: {
       title: 'CROWN RECOVERED!',
       message:
-`Four riddles solved. The guardian defeated.
+`Three riddles solved. The guardian defeated.
 You unlocked the final chest and recovered your crown.
 Your kingdom welcomes you home.`,
     },
