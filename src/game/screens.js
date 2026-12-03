@@ -54,14 +54,15 @@ const Screens = (() => {
     endButtons.innerHTML = '';
 
     const portrait = document.createElement('canvas');
-    portrait.width = 64;
+    portrait.width = 128;
     portrait.height = 70;
-    portrait.setAttribute('aria-label', 'Princess wearing her recovered crown');
+    portrait.setAttribute('aria-label', 'The princess and the rescued prince');
     portrait.style.display = 'block';
     portrait.style.margin = '0 auto 16px';
     const ctx = portrait.getContext('2d');
     ctx.scale(2, 2);
     Sprites.drawPlayer(ctx, 0, 0, 'down', 1, false, Entities.player.hasCrown);
+    Sprites.drawPrince(ctx, 32, 0);
     endButtons.appendChild(portrait);
     const replayBtn = document.createElement('button');
     replayBtn.id = 'yes-btn';

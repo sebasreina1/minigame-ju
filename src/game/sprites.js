@@ -305,8 +305,24 @@ const Sprites = (() => {
     ctx.globalAlpha = 1;
   }
 
+  function drawPrince(ctx, px, py) {
+    const rect = (x, y, w, h, color) => {
+      ctx.fillStyle = color;
+      ctx.fillRect(px + x, py + y, w, h);
+    };
+    rect(9, 3, 14, 7, '#775043');
+    rect(10, 9, 12, 11, C.playerSkin);
+    rect(12, 11, 3, 3, '#171b32');
+    rect(18, 11, 3, 3, '#171b32');
+    rect(8, 20, 16, 11, '#7b9ed8');
+    rect(9, 23, 14, 2, C.chestLock);
+    rect(7, 31, 7, 4, '#fff0ce');
+    rect(18, 31, 7, 4, '#fff0ce');
+  }
+
   /* ─── Public API ─── */
   return {
+    drawPrince,
     drawGrass,
     drawPath,
     drawWall,
