@@ -301,8 +301,17 @@ const Sprites = (() => {
     rect(18, 31, 7, 4, '#fff0ce');
   }
 
+  function drawKey(ctx, px, py) {
+    ctx.fillStyle = ctx.strokeStyle = '#ffda83';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(px + 11, py + 4, 10, 10);
+    ctx.fillRect(px + 15, py + 14, 3, 14);
+    ctx.fillRect(px + 18, py + 22, 5, 3);
+  }
+
   /* ─── Public API ─── */
   return {
+    drawKey,
     drawPrince,
     drawGrass,
     drawPath,

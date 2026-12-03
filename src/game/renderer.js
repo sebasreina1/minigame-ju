@@ -87,6 +87,12 @@ const Renderer = (() => {
       ctx.lineTo((arrow.x - arrow.vx) * T, (arrow.y - arrow.vy) * T);
       ctx.stroke();
     }
+    for (const key of entities.pickups) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, key.life / 20);
+      Sprites.drawKey(ctx, key.x * T, key.y * T - (60 - key.life) * 0.5);
+      ctx.restore();
+    }
     // ── Layer 5: Particles (drawn on top of everything) ──
     for (const p of particles) {
       Sprites.drawParticle(ctx, p);

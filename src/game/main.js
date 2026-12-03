@@ -51,6 +51,8 @@ function gameLoop() {
     }
     Entities.arrows = Entities.arrows.filter(arrow => arrow.life > 0 && !GameMap.isFlightBlocked(Math.floor(arrow.x), Math.floor(arrow.y)));
   }
+  for (const key of Entities.pickups) key.life--;
+  Entities.pickups = Entities.pickups.filter(key => key.life > 0);
   Entities.updateParticles();
   Renderer.drawFrame(Entities);
   requestAnimationFrame(gameLoop);
@@ -141,6 +143,7 @@ function collectLetterChest(chest) {
   if (chest.opened) return;
   chest.opened = true;
   state.lettersFound++;
+  Entities.pickups.push({ x: chest.x, y: chest.y, life: 60 });
   updateQuest();
   Entities.spawnParticles(chest.x, chest.y, CONFIG.COLORS.particleGold);
   if (state.lettersFound >= CONFIG.RIDDLES.length) {

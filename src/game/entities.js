@@ -99,6 +99,7 @@ const Entities = (() => {
   /* ─── Public API ─── */
   return {
     arrows: [],
+    pickups: [],
     player,
     boss,
     chests,
