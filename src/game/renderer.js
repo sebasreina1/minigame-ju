@@ -62,7 +62,7 @@ const Renderer = (() => {
     if (boss.alive) {
       const px        = boss.x * T;
       const py        = boss.y * T;
-      const bobOffset = Math.sin(boss.animTick * 0.08) * 3;   // gentle float
+      const bobOffset = Math.sin(boss.animTick * 0.08) * 6 - 8;   // gentle float
       const flash     = boss.hitFlash > 0;
 
       Sprites.drawBoss(ctx, px, py, bobOffset, flash);

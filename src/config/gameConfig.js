@@ -28,6 +28,7 @@ const CONFIG = {
   BOSS: {
     startX: 10,         // Tile column where boss spawns
     startY: 5,          // Tile row where boss spawns
+    speedMultiplier: 1.01, // 1% faster than the original guardian
     maxHP: 5,           // Hits to kill boss
     moveEveryNFrames: 40,  // How often boss takes a step (lower = faster)
     hitFlashDuration: 10,  // Frames boss flashes white when hit

@@ -40,7 +40,7 @@ function gameLoop() {
       arrow.y += arrow.vy;
       arrow.life--;
       const b = Entities.boss;
-      if (GameMap.isTileSolid(Math.floor(arrow.x), Math.floor(arrow.y))) arrow.life = 0;
+      if (GameMap.isFlightBlocked(Math.floor(arrow.x), Math.floor(arrow.y))) arrow.life = 0;
       if (arrow.life > 0 && b.alive && Math.hypot(arrow.x - b.x - 0.5, arrow.y - b.y - 0.5) < 0.6) {
         b.hp--;
         b.hitFlash = CONFIG.BOSS.hitFlashDuration;
@@ -49,7 +49,7 @@ function gameLoop() {
         if (b.hp <= 0) killBoss();
       }
     }
-    Entities.arrows = Entities.arrows.filter(arrow => arrow.life > 0 && !GameMap.isTileSolid(Math.floor(arrow.x), Math.floor(arrow.y)));
+    Entities.arrows = Entities.arrows.filter(arrow => arrow.life > 0 && !GameMap.isFlightBlocked(Math.floor(arrow.x), Math.floor(arrow.y)));
   }
   Entities.updateParticles();
   Renderer.drawFrame(Entities);
@@ -166,9 +166,9 @@ function updateBoss() {
   if (!b.alive) return;
   b.animTick++;
   if (b.hitFlash > 0) b.hitFlash--;
-  b.moveTimer++;
+  b.moveTimer += cfg.speedMultiplier;
   if (b.moveTimer >= cfg.moveEveryNFrames) {
-    b.moveTimer = 0;
+    b.moveTimer -= cfg.moveEveryNFrames;
     moveBossTowardPlayer();
   }
   const dx = Math.abs(p.x - b.x);
@@ -195,7 +195,7 @@ function moveBossTowardPlayer() {
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const x = current.x + dx, y = current.y + dy;
       const key = `${x},${y}`;
-      if (visited.has(key) || GameMap.isSolid(x, y, Entities.chests)) continue;
+      if (visited.has(key) || GameMap.isFlightBlocked(x, y)) continue;
       visited.add(key);
       queue.push({ x, y, first: current.first || { x, y } });
     }

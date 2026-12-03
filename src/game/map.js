@@ -81,12 +81,17 @@ const GameMap = (() => {
     }
   }
 
+  function isFlightBlocked(tx, ty) {
+    return getTile(tx, ty) === TILE.WALL;
+  }
+
   /* ─── Public API ─── */
   return {
     TILE,
     getTile,
     isSolid,
     isTileSolid,
+    isFlightBlocked,
     drawMap,
   };
 })();
