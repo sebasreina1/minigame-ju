@@ -82,7 +82,7 @@ for (const value of [' ', 'w', 'ArrowLeft']) {
 submit('  A   PIANO!  ');
 assert.equal(run('state.lettersFound'), 1, 'normalization should accept a correct answer');
 assert.equal(nodes.get('riddle-form').classList.contains('hidden'), true);
-assert.equal(nodes.get('dialog-close').classList.contains('hidden'), false);
+assert.equal(run('Dialog.isOpen()'), false, 'a solved chest returns directly to gameplay without a letter');
 submit('piano');
 assert.equal(run('state.lettersFound'), 1, 'duplicate submissions must not grant extra progress');
 run('Dialog.close()');

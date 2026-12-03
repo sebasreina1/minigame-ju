@@ -88,6 +88,7 @@ const Dialog = (() => {
       answer.focus();
       return;
     }
+    form.classList.add('hidden');
     const solved = onSolved;
     riddle = null;
     onSolved = null;

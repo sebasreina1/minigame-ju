@@ -55,41 +55,6 @@ const CONFIG = {
     answers: ['crown', 'a crown', 'the crown'],
     hints: ['A symbol of royalty.', 'The princess is searching for this golden headpiece.'],
   },
-  LETTERS: [
-    {
-      title: "Chest #1",
-      text:
-`Hey, I think by now you have realized that this is not me asking you a favour to test a project, this is the thing that i told you about for the past few days
-
-I built every little detail while thinking about you, and as you can see is very professional looking lool. 
-
-Keep Opening the chests and you'll see more of this ;)`,
-    },
-    {
-      title: "Chest #2",
-      text:
-`Ever since the beginnig when our eyes met that first time I had a feeling, something pulling me closer towards you making my soul express his love towards you,on which I listened and 
-showed it to you in a form of a dance. In that moment I felt so happy to be dancing with someone as stunning as you, however. I did not express it, Maybe because I didn't want to scare
-off someone I just met but also wanted you to look at me with the same eyes I looked at you with `,
-    },
-    {
-      title: "Chest #3",
-      text:
-`All my life I thought about love in such a different way, I thought what i felt with other people was actually love, and I believed it. Until I met you
-that fire that you have and that spirit is something that draws me closer to you, the fact that we can go anywhere and no matter what, if we have eachother
-thats really all it matters.`,
-    },
-    {
-      title: "Chest #4",
-      text:
-`I really want to with all my heart to see you everyday, to laugh together about my horrible accent and to see all the cool places that Paris has to show, to just
-sit down in a park and drink some wine with cheese and salami, talking about how crazy of a year this was, and that thanks to our patiente and determination, we made
-this possible, to live together and have a life that we can both be proud of. Thats something that I dream everynight, in the hopes that one day it'll become true ;)
-
-"There might be millions of roses in the whole world, but you're my only one, unique rose"
-- Antoine de Saint-Exupéry, The Little Prince`,
-    },
-  ],
 
   /* ─────────────────────────────────────────────
      CHESTS
@@ -207,7 +172,7 @@ this possible, to live together and have a life that we can both be proud of. Th
   ──────────────────────────────────────────────── */
   SCREENS: {
     start: {
-      title:    '✦ PRINCESS QUEST ✦',
+      title:    '✦ HERO’S QUEST ✦',
       subtitle: 'WASD / arrows to move · Aim and hold pointer to attack',
       hint:     'Solve four riddles · Defeat the guardian · Open the final chest',
       button:   'START',

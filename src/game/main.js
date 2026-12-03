@@ -118,7 +118,7 @@ function checkChestInteraction() {
       return;
     }
     if (ch.type === 'final' && !ch.opened) {
-      if (!state.bossDefeated || state.lettersFound < CONFIG.LETTERS.length) {
+      if (!state.bossDefeated || state.lettersFound < CONFIG.RIDDLES.length) {
         Dialog.show(CONFIG.SCREENS.finalLocked.title, CONFIG.SCREENS.finalLocked.text);
       } else {
         Dialog.askRiddle(CONFIG.FINAL_RIDDLE, () => {
@@ -146,17 +146,14 @@ function collectLetterChest(chest) {
   state.lettersFound++;
   updateQuest();
   Entities.spawnParticles(chest.x, chest.y, CONFIG.COLORS.particleGold);
-  const letter = CONFIG.LETTERS[chest.letterIdx];
-  Dialog.show(letter.title, letter.text, () => {
-    if (state.lettersFound >= CONFIG.LETTERS.length) {
-      const bossCh = Entities.chests.find(c => c.type === 'boss');
-      if (bossCh) bossCh.locked = false;
-      Entities.arrows = [];
-      Entities.boss.alive = true;
-      Entities.player.hp = Entities.player.maxHP;
-      HUD.updateHP(Entities.player.hp, Entities.player.maxHP);
-    }
-  });
+  if (state.lettersFound >= CONFIG.RIDDLES.length) {
+    const bossCh = Entities.chests.find(c => c.type === 'boss');
+    if (bossCh) bossCh.locked = false;
+    Entities.arrows = [];
+    Entities.boss.alive = true;
+    Entities.player.hp = Entities.player.maxHP;
+    HUD.updateHP(Entities.player.hp, Entities.player.maxHP);
+  }
 }
 
 function updateBoss() {
@@ -239,11 +236,11 @@ function respawnPlayer() {
 }
 
 function updateQuest() {
-  document.getElementById('quest-progress').textContent = state.bossDefeated && state.lettersFound === CONFIG.LETTERS.length
+  document.getElementById('quest-progress').textContent = state.bossDefeated && state.lettersFound === CONFIG.RIDDLES.length
     ? 'Solve the final riddle in the northern chest ↑'
-    : state.lettersFound === CONFIG.LETTERS.length
+    : state.lettersFound === CONFIG.RIDDLES.length
       ? 'All riddles solved · Defeat the guardian!'
-      : `Riddles ${state.lettersFound} / ${CONFIG.LETTERS.length} · Explore the garden`;
+      : `Riddles ${state.lettersFound} / ${CONFIG.RIDDLES.length} · Explore the garden`;
 }
 // Boot
 Screens.initStartScreen(initGame);
