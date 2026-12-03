@@ -53,7 +53,7 @@ const Renderer = (() => {
       if (ch.type === 'letter') {
         Sprites.drawLetterChest(ctx, px, py, ch.opened);
       } else if (ch.type === 'final') {
-        Sprites.drawFinalChest(ctx, px, py, ch.locked);
+        Sprites.drawFinalChest(ctx, px, py, !ch.opened);
       }
       // 'boss' type chest has no visual — the boss sprite fills that space
     }

@@ -100,43 +100,24 @@ const Sprites = (() => {
     }
   }
 
-  /**
-   * Large crown chest, centered above its interaction tile.
-   * Grey until the quest unlocks it, then gold.
-   */
+  /** Jail stays barred until the prince is rescued. */
   function drawFinalChest(ctx, px, py, locked) {
-    ctx.save();
-    ctx.translate(px + T / 2, py + T);
-    ctx.scale(1.5, 1.5);
-    px = -T / 2;
-    py = -T;
-    if (locked) {
-      // Greyed out — not yet accessible
-      ctx.fillStyle = '#888888';
-      ctx.fillRect(px + 4, py + 8, T - 8, T - 12);
-      ctx.fillStyle = '#666666';
-      ctx.fillRect(px + 4, py + 6, T - 8, 6);
-      // Padlock symbol
-      ctx.fillStyle = '#aaaaaa';
-      ctx.fillRect(px + 12, py + 14, 8, 6);
-      ctx.fillStyle = C.chestLid;
-      ctx.fillRect(px + 14, py + 16, 4, 4);
-    } else {
-      // Unlocked — bright gold
-      ctx.fillStyle = C.chestBody;
-      ctx.fillRect(px + 4, py + 10, T - 8, T - 14);
-      ctx.fillStyle = '#ffe040';     // brighter gold for the special chest
-      ctx.fillRect(px + 4, py + 8, T - 8, 10);
-      ctx.fillStyle = C.chestLock;
-      ctx.fillRect(px + 7, py + 10, 3, T - 14);
-      ctx.fillRect(px + T - 10, py + 10, 3, T - 14);
-      ctx.fillRect(px + 13, py + 16, 6, 5);
-      // Sparkle effect (simple cross)
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(px + T / 2 - 1, py + 2, 2, 6);
-      ctx.fillRect(px + T / 2 - 3, py + 4, 6, 2);
+    const x = px - 12, y = py - 24;
+    ctx.fillStyle = '#67788b';
+    ctx.fillRect(x, y, 56, 60);
+    ctx.fillStyle = '#0e1528';
+    ctx.fillRect(x + 4, y + 4, 48, 52);
+    drawPrince(ctx, px, py - 8);
+    ctx.fillStyle = '#b7c6d9';
+    if (locked) for (let i = 0; i < 5; i++) {
+      ctx.fillRect(x + 5 + i * 10, y + 4, 3, 52);
     }
-    ctx.restore();
+    ctx.fillRect(x, y, 56, 5);
+    ctx.fillRect(x, y + 55, 56, 5);
+    ctx.fillStyle = C.chestLock;
+    for (let i = 0; i < 3; i++) {
+      ctx.fillRect(x + 9 + i * 14, y + 42, 6, 7);
+    }
   }
 
   /* ─────────────────────────────────────────────
